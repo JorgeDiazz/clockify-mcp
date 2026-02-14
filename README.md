@@ -1,8 +1,6 @@
-# Clockify MCP Server - Feature-Rich Edition
+# Clockify MCP Server
 
-[![Install with NPX - VS Code](https://img.shields.io/badge/Install%20with%20NPX-VS%20Code-0078d4?style=for-the-badge&logo=visual-studio-code)](https://vscode.dev/redirect/mcp/install?name=clockify-mcp&config={"type":"stdio","command":"npx","args":["@jeremyvyska/clockify-mcp"]})
-
-A comprehensive MCP (Model Context Protocol) server for Clockify API integration, providing full CRUD operations across all major Clockify features. This server enables LLMs like Claude to manage your entire Clockify workspace - from workspaces and clients to projects, tasks, tags, and time tracking.
+A comprehensive MCP (Model Context Protocol) server for Clockify API integration, providing **83 tools** for full CRUD operations across all major Clockify features. This server enables LLMs like Claude to manage your entire Clockify workspace — from time tracking and projects to invoices, scheduling, and reports.
 
 ## Features
 
@@ -12,32 +10,33 @@ A comprehensive MCP (Model Context Protocol) server for Clockify API integration
 - **updateWorkspace** - Update workspace settings
 
 ### Client Management
-- **listClients** - List clients with filtering (archived, name search)
+- **listClients** - List clients with filtering (archived, name, pagination)
 - **createClient** - Create new client
 - **updateClient** - Update client details, archive/unarchive
 - **deleteClient** - Delete client
 
 ### Project Management
-- **listProjects** - List projects with filtering (archived, name, client)
+- **listProjects** - List projects with filtering (archived, name, client, pagination)
 - **getProject** - Get single project details
 - **createProject** - Create new project with client, color, billable settings
 - **updateProject** - Update project details, budget, time estimate
 - **deleteProject** - Delete/archive project
 
 ### Task Management
-- **listTasks** - List tasks for a project
+- **listTasks** - List tasks for a project (with pagination)
+- **getTask** - Get specific task details
 - **createTask** - Create task with name, estimate, assignments
 - **updateTask** - Update task status, estimate, assignments
 - **deleteTask** - Delete task
 
 ### Tag Management
-- **listTags** - List tags in workspace
+- **listTags** - List tags in workspace (with pagination)
 - **createTag** - Create new tag
 - **updateTag** - Update tag name, archive/unarchive
 - **deleteTag** - Delete tag
 
 ### Time Entry Management
-- **listTimeEntries** - List time entries with filtering (date range, project, task, tags)
+- **listTimeEntries** - List time entries with filtering (date range, project, task, tags, pagination)
 - **getTimeEntry** - Get specific time entry details
 - **createTimeEntry** - Create completed time entry
 - **updateTimeEntry** - Update existing time entry
@@ -50,7 +49,81 @@ A comprehensive MCP (Model Context Protocol) server for Clockify API integration
 - **stopTimer** - Stop the currently running timer
 - **getActiveTimer** - Get current running timer (if any)
 
-**Total: 33 tools** covering all major Clockify operations
+### User Management
+- **getCurrentUser** - Get current authenticated user info
+- **listWorkspaceUsers** - List all users in a workspace (with pagination)
+
+### User Group Management
+- **listUserGroups** - List user groups (with pagination)
+- **getUserGroup** - Get specific user group
+- **createUserGroup** - Create new user group
+- **updateUserGroup** - Update user group
+- **deleteUserGroup** - Delete user group
+- **addUserToGroup** - Add a user to a group
+- **removeUserFromGroup** - Remove a user from a group
+
+### Reports
+- **getSummaryReport** - Generate summary report
+- **getDetailedReport** - Generate detailed report
+- **getWeeklyReport** - Generate weekly report
+
+### Shared Reports
+- **listSharedReports** - List shared reports (with pagination)
+- **getSharedReport** - Get specific shared report
+- **createSharedReport** - Create new shared report
+- **updateSharedReport** - Update shared report
+- **deleteSharedReport** - Delete shared report
+
+### Invoice Management (Paid Feature)
+- **listInvoices** - List invoices with status filter (with pagination)
+- **getInvoice** - Get specific invoice
+- **createInvoice** - Create new invoice
+- **updateInvoice** - Update invoice
+- **deleteInvoice** - Delete invoice
+
+### Expense Management (Paid Feature)
+- **listExpenses** - List expenses (with pagination)
+- **listExpenseCategories** - List expense categories (with pagination)
+- **getExpense** - Get specific expense
+- **createExpense** - Create new expense
+- **updateExpense** - Update expense
+- **deleteExpense** - Delete expense
+
+### Time Off Management (Paid Feature)
+- **listTimeOffRequests** - List time-off requests with status filter (with pagination)
+- **listTimeOffPolicies** - List time-off policies (with pagination)
+- **getTimeOffRequest** - Get specific time-off request
+- **createTimeOffRequest** - Create new time-off request
+- **updateTimeOffRequest** - Update time-off request
+- **deleteTimeOffRequest** - Delete time-off request
+
+### Approval Management (Paid Feature)
+- **listApprovalRequests** - List approval requests with status filter (with pagination)
+- **submitForApproval** - Submit time entries for approval
+- **updateApprovalRequest** - Approve/reject approval request
+
+### Scheduling (Paid Feature)
+- **listAssignments** - List scheduling assignments (with pagination)
+- **getAssignment** - Get specific assignment
+- **createAssignment** - Create new assignment
+- **updateAssignment** - Update assignment
+- **deleteAssignment** - Delete assignment
+
+### Custom Fields
+- **listCustomFields** - List custom fields (with pagination)
+- **getCustomField** - Get specific custom field
+- **createCustomField** - Create new custom field
+- **updateCustomField** - Update custom field
+- **deleteCustomField** - Delete custom field
+
+### Webhooks
+- **listWebhooks** - List webhooks (with pagination)
+- **getWebhook** - Get specific webhook
+- **createWebhook** - Create new webhook
+- **updateWebhook** - Update webhook
+- **deleteWebhook** - Delete webhook
+
+**Total: 83 tools** across 18 API modules with full pagination support.
 
 ## Quick Start
 
@@ -62,7 +135,7 @@ A comprehensive MCP (Model Context Protocol) server for Clockify API integration
 
 1. Clone this repository:
 ```bash
-git clone https://github.com/yourusername/clockify-mcp.git
+git clone https://github.com/JorgeDiazz/clockify-mcp.git
 cd clockify-mcp
 ```
 
@@ -90,7 +163,7 @@ Add to your Claude Desktop config file:
   "mcpServers": {
     "clockify": {
       "command": "node",
-      "args": ["C:\\Work\\community\\ClockifyTools\\clockify-mcp\\build\\index.js"],
+      "args": ["/absolute/path/to/clockify-mcp/build/index.js"],
       "env": {
         "CLOCKIFY_API_KEY": "your-api-key-here"
       }
@@ -109,6 +182,22 @@ Add to your VSCode MCP settings:
     "clockify": {
       "command": "node",
       "args": ["/absolute/path/to/clockify-mcp/build/index.js"],
+      "env": {
+        "CLOCKIFY_API_KEY": "your-api-key-here"
+      }
+    }
+  }
+}
+```
+
+#### Via NPX (no clone needed)
+
+```json
+{
+  "mcpServers": {
+    "clockify": {
+      "command": "npx",
+      "args": ["@jeremyvyska/clockify-mcp"],
       "env": {
         "CLOCKIFY_API_KEY": "your-api-key-here"
       }
@@ -159,16 +248,26 @@ Once configured, you can ask Claude things like:
 - "Change all my time entries from last week to the Website Redesign project"
 - "Delete all my time entries from December 1st"
 
+**Reports:**
+- "Generate a summary report for last week"
+- "Show me a detailed report for the Website Redesign project"
+
+**Pagination:**
+- "List the second page of clients with 10 per page"
+- "Show me invoices with status PAID, page 3"
+
 ## Development
 
 ### Scripts
 
 - `npm run build` - Compile TypeScript to JavaScript
 - `npm run watch` - Watch mode for development
-- `npm run inspector` - Test with MCP Inspector
+- `npm test` - Run Vitest test suite
 - `npm run lint` - Lint the codebase
 - `npm run lint:fix` - Auto-fix linting issues
-- `npm test` - Run tests (when implemented)
+- `npm run inspector` - Test with MCP Inspector
+- `npm run test:create` - Create test resources in Clockify (needs `CLOCKIFY_API_KEY`)
+- `npm run test:cleanup` - Delete test resources created above
 
 ### Project Structure
 
@@ -176,31 +275,46 @@ Once configured, you can ask Claude things like:
 clockify-mcp/
 ├── src/
 │   ├── index.ts              # MCP server setup (STDIO transport)
-│   ├── handlers.ts           # Tool handler routing
+│   ├── handlers.ts           # Tool schemas + handler routing (83 tools)
+│   ├── handlers.test.ts      # Handler tests
 │   ├── api/
-│   │   ├── client.ts         # Clockify API client wrapper
+│   │   ├── client.ts         # Clockify API client wrapper (clockifyFetch)
 │   │   ├── workspaces.ts     # Workspace operations
 │   │   ├── clients.ts        # Client CRUD
 │   │   ├── projects.ts       # Project CRUD
 │   │   ├── tasks.ts          # Task CRUD
 │   │   ├── tags.ts           # Tag CRUD
 │   │   ├── timeEntries.ts    # Time entry operations
-│   │   └── timer.ts          # Timer start/stop
+│   │   ├── timer.ts          # Timer start/stop
+│   │   ├── users.ts          # User operations
+│   │   ├── userGroups.ts     # User group CRUD
+│   │   ├── reports.ts        # Summary/detailed/weekly reports
+│   │   ├── sharedReports.ts  # Shared report CRUD
+│   │   ├── invoices.ts       # Invoice CRUD
+│   │   ├── expenses.ts       # Expense + category CRUD
+│   │   ├── timeOff.ts        # Time-off requests + policies
+│   │   ├── approvals.ts      # Approval request operations
+│   │   ├── scheduling.ts     # Assignment CRUD
+│   │   ├── customFields.ts   # Custom field CRUD
+│   │   └── webhooks.ts       # Webhook CRUD
 │   └── types/
-│       └── clockify.ts       # TypeScript interfaces for API
+│       └── clockify.ts       # TypeScript interfaces for API models
 ├── build/                    # Compiled JavaScript (generated)
-├── package.json
+├── vitest.config.ts          # Test configuration
+├── eslint.config.js          # ESLint + Prettier configuration
 ├── tsconfig.json
+├── CLAUDE.md                 # AI assistant instructions
 └── README.md
 ```
 
 ### Architecture
 
 - **Transport:** STDIO (for Claude Desktop & VSCode integration)
-- **Runtime:** Node.js with TypeScript
-- **MCP SDK:** `@modelcontextprotocol/sdk` v0.6.0
-- **Authentication:** API key via environment variable
+- **Runtime:** Node.js 20+ with TypeScript
+- **MCP SDK:** `@modelcontextprotocol/sdk` ^1.26.0
+- **Authentication:** API key via `CLOCKIFY_API_KEY` environment variable
 - **API:** Clockify REST API v1 (`https://api.clockify.me/api/v1`)
+- **Pagination:** All list endpoints support `page` (1-indexed) and `pageSize` (default 50) parameters
 
 ## API Rate Limits
 
@@ -236,21 +350,4 @@ MIT License - see [LICENSE](LICENSE) file for details
 
 ## Acknowledgments
 
-**Thank you** to [@inakianduaga](https://github.com/inakianduaga) for the original [clockify-mcp](https://github.com/inakianduaga/clockify-mcp) implementation. This feature-rich edition builds upon that foundation, expanding from read-only + basic time entry capabilities to full CRUD operations across all major Clockify resources.
-
-The original implementation provided:
-- Excellent MCP architecture patterns
-- Docker-based deployment
-- Summary reporting functionality
-- User management
-
-This edition extends it with:
-- Full CRUD for clients, projects, tasks, and tags
-- Comprehensive time entry management
-- Timer operations (start/stop/get active)
-- Bulk operations for time entries
-- Workspace configuration management
-- Enhanced TypeScript type safety
-- Modular API layer architecture
-
-Check out the [original repository](https://github.com/inakianduaga/clockify-mcp) for Docker-based deployment and CI/CD examples.
+**Thank you** to [@inakianduaga](https://github.com/inakianduaga) for the original [clockify-mcp](https://github.com/inakianduaga/clockify-mcp) implementation and to [@JeremyVyska](https://github.com/JeremyVyska) for the [feature-rich edition](https://github.com/JeremyVyska/clockify-mcp) that expanded it to full CRUD operations. This fork builds upon both, adding pagination support across all list endpoints, additional API modules, and a comprehensive test suite.
