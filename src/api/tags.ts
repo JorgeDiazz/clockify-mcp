@@ -3,7 +3,11 @@
  */
 
 import { clockifyFetch } from "./client.js";
-import type { Tag, CreateTagRequest, UpdateTagRequest } from "../types/clockify.js";
+import type {
+  Tag,
+  CreateTagRequest,
+  UpdateTagRequest,
+} from "../types/clockify.js";
 
 /**
  * List all tags in a workspace
@@ -15,10 +19,11 @@ export async function listTags(
     name?: string;
     page?: number;
     pageSize?: number;
-  }
+  },
 ): Promise<Tag[]> {
   const params = new URLSearchParams();
-  if (options?.archived !== undefined) params.append("archived", String(options.archived));
+  if (options?.archived !== undefined)
+    params.append("archived", String(options.archived));
   if (options?.name) params.append("name", options.name);
   if (options?.page) params.append("page", String(options.page));
   if (options?.pageSize) params.append("page-size", String(options.pageSize));
@@ -34,7 +39,7 @@ export async function listTags(
  */
 export async function createTag(
   workspaceId: string,
-  tag: CreateTagRequest
+  tag: CreateTagRequest,
 ): Promise<Tag> {
   return clockifyFetch<Tag>(`/workspaces/${workspaceId}/tags`, {
     method: "POST",
@@ -48,7 +53,7 @@ export async function createTag(
 export async function updateTag(
   workspaceId: string,
   tagId: string,
-  updates: UpdateTagRequest
+  updates: UpdateTagRequest,
 ): Promise<Tag> {
   return clockifyFetch<Tag>(`/workspaces/${workspaceId}/tags/${tagId}`, {
     method: "PUT",
@@ -61,7 +66,7 @@ export async function updateTag(
  */
 export async function deleteTag(
   workspaceId: string,
-  tagId: string
+  tagId: string,
 ): Promise<void> {
   return clockifyFetch<void>(`/workspaces/${workspaceId}/tags/${tagId}`, {
     method: "DELETE",

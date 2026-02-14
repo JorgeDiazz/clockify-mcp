@@ -43,7 +43,9 @@ async function createTestData() {
       throw new Error("No workspaces found");
     }
     testData.workspaceId = workspaceList[0].id;
-    console.log(`   ✅ Using workspace: ${workspaceList[0].name} (${testData.workspaceId})\n`);
+    console.log(
+      `   ✅ Using workspace: ${workspaceList[0].name} (${testData.workspaceId})\n`,
+    );
 
     // 2. Create client
     console.log("2️⃣  Creating test client...");
@@ -70,12 +72,16 @@ async function createTestData() {
 
     // 4. Create task
     console.log("4️⃣  Creating test task...");
-    const task = await tasks.createTask(testData.workspaceId, testData.projectId, {
-      name: "MCP Test Task",
-      projectId: testData.projectId,
-      status: "ACTIVE",
-      billable: true,
-    });
+    const task = await tasks.createTask(
+      testData.workspaceId,
+      testData.projectId,
+      {
+        name: "MCP Test Task",
+        projectId: testData.projectId,
+        status: "ACTIVE",
+        billable: true,
+      },
+    );
     testData.taskId = task.id;
     console.log(`   ✅ Task created: ${task.name} (${task.id})\n`);
 
@@ -95,7 +101,6 @@ async function createTestData() {
     console.log("✨ All test resources created successfully!");
     console.log("   → Go verify on Clockify's website");
     console.log("   → Run 'npm run test:cleanup' when ready to delete\n");
-
   } catch (error) {
     console.error("❌ Error creating test data:", error);
 

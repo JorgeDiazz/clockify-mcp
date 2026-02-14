@@ -16,24 +16,21 @@ export async function startTimer(
     taskId?: string;
     tagIds?: string[];
     billable?: boolean;
-  }
+  },
 ): Promise<TimeEntry> {
   const startTime = new Date().toISOString();
 
-  return clockifyFetch<TimeEntry>(
-    `/workspaces/${workspaceId}/time-entries`,
-    {
-      method: "POST",
-      body: JSON.stringify({
-        start: startTime,
-        description: data.description || "",
-        projectId: data.projectId,
-        taskId: data.taskId,
-        tagIds: data.tagIds || [],
-        billable: data.billable,
-      }),
-    }
-  );
+  return clockifyFetch<TimeEntry>(`/workspaces/${workspaceId}/time-entries`, {
+    method: "POST",
+    body: JSON.stringify({
+      start: startTime,
+      description: data.description || "",
+      projectId: data.projectId,
+      taskId: data.taskId,
+      tagIds: data.tagIds || [],
+      billable: data.billable,
+    }),
+  });
 }
 
 /**
@@ -41,7 +38,7 @@ export async function startTimer(
  */
 export async function stopTimer(
   workspaceId: string,
-  userId: string
+  userId: string,
 ): Promise<TimeEntry> {
   const endTime = new Date().toISOString();
 
@@ -52,7 +49,7 @@ export async function stopTimer(
       body: JSON.stringify({
         end: endTime,
       }),
-    }
+    },
   );
 }
 
@@ -61,18 +58,21 @@ export async function stopTimer(
  */
 export async function getActiveTimer(
   workspaceId: string,
-  userId: string
+  userId: string,
 ): Promise<TimeEntry | null> {
   try {
     // The in-progress parameter returns only the running timer
     const result = await clockifyFetch<TimeEntry[]>(
-      `/workspaces/${workspaceId}/user/${userId}/time-entries?in-progress=true`
+      `/workspaces/${workspaceId}/user/${userId}/time-entries?in-progress=true`,
     );
 
     // Return the first running timer or null if none
     return result && result.length > 0 ? result[0] : null;
   } catch (error) {
-    // If no timer is running, API might return error - return null
-    return null;
+    // Only swallow 404 (no timer found). Let auth, network, and server errors propagate.
+    if (error instanceof Error && error.message.includes("(404)")) {
+      return null;
+    }
+    throw error;
   }
 }

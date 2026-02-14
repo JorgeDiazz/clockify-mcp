@@ -3,7 +3,11 @@
  */
 
 import { clockifyFetch } from "./client.js";
-import type { Project, CreateProjectRequest, UpdateProjectRequest } from "../types/clockify.js";
+import type {
+  Project,
+  CreateProjectRequest,
+  UpdateProjectRequest,
+} from "../types/clockify.js";
 
 /**
  * List all projects in a workspace
@@ -16,10 +20,11 @@ export async function listProjects(
     clientId?: string;
     page?: number;
     pageSize?: number;
-  }
+  },
 ): Promise<Project[]> {
   const params = new URLSearchParams();
-  if (options?.archived !== undefined) params.append("archived", String(options.archived));
+  if (options?.archived !== undefined)
+    params.append("archived", String(options.archived));
   if (options?.name) params.append("name", options.name);
   if (options?.clientId) params.append("clients", options.clientId);
   if (options?.page) params.append("page", String(options.page));
@@ -34,8 +39,13 @@ export async function listProjects(
 /**
  * Get a specific project
  */
-export async function getProject(workspaceId: string, projectId: string): Promise<Project> {
-  return clockifyFetch<Project>(`/workspaces/${workspaceId}/projects/${projectId}`);
+export async function getProject(
+  workspaceId: string,
+  projectId: string,
+): Promise<Project> {
+  return clockifyFetch<Project>(
+    `/workspaces/${workspaceId}/projects/${projectId}`,
+  );
 }
 
 /**
@@ -43,7 +53,7 @@ export async function getProject(workspaceId: string, projectId: string): Promis
  */
 export async function createProject(
   workspaceId: string,
-  project: CreateProjectRequest
+  project: CreateProjectRequest,
 ): Promise<Project> {
   return clockifyFetch<Project>(`/workspaces/${workspaceId}/projects`, {
     method: "POST",
@@ -57,12 +67,15 @@ export async function createProject(
 export async function updateProject(
   workspaceId: string,
   projectId: string,
-  updates: UpdateProjectRequest
+  updates: UpdateProjectRequest,
 ): Promise<Project> {
-  return clockifyFetch<Project>(`/workspaces/${workspaceId}/projects/${projectId}`, {
-    method: "PUT",
-    body: JSON.stringify(updates),
-  });
+  return clockifyFetch<Project>(
+    `/workspaces/${workspaceId}/projects/${projectId}`,
+    {
+      method: "PUT",
+      body: JSON.stringify(updates),
+    },
+  );
 }
 
 /**
@@ -70,9 +83,12 @@ export async function updateProject(
  */
 export async function deleteProject(
   workspaceId: string,
-  projectId: string
+  projectId: string,
 ): Promise<void> {
-  return clockifyFetch<void>(`/workspaces/${workspaceId}/projects/${projectId}`, {
-    method: "DELETE",
-  });
+  return clockifyFetch<void>(
+    `/workspaces/${workspaceId}/projects/${projectId}`,
+    {
+      method: "DELETE",
+    },
+  );
 }

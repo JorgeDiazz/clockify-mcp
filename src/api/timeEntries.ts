@@ -24,7 +24,7 @@ export async function listTimeEntries(
     tagIds?: string[];
     page?: number;
     pageSize?: number;
-  }
+  },
 ): Promise<TimeEntry[]> {
   const params = new URLSearchParams();
   if (options?.start) params.append("start", options.start);
@@ -36,7 +36,8 @@ export async function listTimeEntries(
     options.tagIds.forEach((tagId) => params.append("tags", tagId));
   }
   if (options?.page) params.append("page", options.page.toString());
-  if (options?.pageSize) params.append("page-size", options.pageSize.toString());
+  if (options?.pageSize)
+    params.append("page-size", options.pageSize.toString());
 
   const url = `/workspaces/${workspaceId}/user/${userId}/time-entries?${params.toString()}`;
   return clockifyFetch<TimeEntry[]>(url);
@@ -47,10 +48,10 @@ export async function listTimeEntries(
  */
 export async function getTimeEntry(
   workspaceId: string,
-  timeEntryId: string
+  timeEntryId: string,
 ): Promise<TimeEntry> {
   return clockifyFetch<TimeEntry>(
-    `/workspaces/${workspaceId}/time-entries/${timeEntryId}`
+    `/workspaces/${workspaceId}/time-entries/${timeEntryId}`,
   );
 }
 
@@ -59,7 +60,7 @@ export async function getTimeEntry(
  */
 export async function createTimeEntry(
   workspaceId: string,
-  data: CreateTimeEntryRequest
+  data: CreateTimeEntryRequest,
 ): Promise<TimeEntry> {
   return clockifyFetch<TimeEntry>(`/workspaces/${workspaceId}/time-entries`, {
     method: "POST",
@@ -73,14 +74,14 @@ export async function createTimeEntry(
 export async function updateTimeEntry(
   workspaceId: string,
   timeEntryId: string,
-  updates: UpdateTimeEntryRequest
+  updates: UpdateTimeEntryRequest,
 ): Promise<TimeEntry> {
   return clockifyFetch<TimeEntry>(
     `/workspaces/${workspaceId}/time-entries/${timeEntryId}`,
     {
       method: "PUT",
       body: JSON.stringify(updates),
-    }
+    },
   );
 }
 
@@ -89,13 +90,13 @@ export async function updateTimeEntry(
  */
 export async function deleteTimeEntry(
   workspaceId: string,
-  timeEntryId: string
+  timeEntryId: string,
 ): Promise<void> {
   await clockifyFetch<void>(
     `/workspaces/${workspaceId}/time-entries/${timeEntryId}`,
     {
       method: "DELETE",
-    }
+    },
   );
 }
 
@@ -105,7 +106,7 @@ export async function deleteTimeEntry(
 export async function bulkUpdateTimeEntries(
   workspaceId: string,
   timeEntryIds: string[],
-  updates: Partial<UpdateTimeEntryRequest>
+  updates: Partial<UpdateTimeEntryRequest>,
 ): Promise<TimeEntry[]> {
   return clockifyFetch<TimeEntry[]>(
     `/workspaces/${workspaceId}/time-entries/bulk`,
@@ -115,7 +116,7 @@ export async function bulkUpdateTimeEntries(
         timeEntryIds,
         ...updates,
       }),
-    }
+    },
   );
 }
 
@@ -124,13 +125,10 @@ export async function bulkUpdateTimeEntries(
  */
 export async function bulkDeleteTimeEntries(
   workspaceId: string,
-  timeEntryIds: string[]
+  timeEntryIds: string[],
 ): Promise<void> {
-  await clockifyFetch<void>(
-    `/workspaces/${workspaceId}/time-entries/bulk`,
-    {
-      method: "DELETE",
-      body: JSON.stringify({ timeEntryIds }),
-    }
-  );
+  await clockifyFetch<void>(`/workspaces/${workspaceId}/time-entries/bulk`, {
+    method: "DELETE",
+    body: JSON.stringify({ timeEntryIds }),
+  });
 }

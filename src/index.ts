@@ -21,7 +21,7 @@ import { listToolsHandler, callToolHandler } from "./handlers.js";
 const server = new Server(
   {
     name: "clockify-mcp",
-    version: "0.1.0",
+    version: "1.0.0",
   },
   {
     capabilities: {

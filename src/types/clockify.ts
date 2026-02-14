@@ -65,7 +65,7 @@ export interface WorkspaceSettings {
   trackTimeDownToSecond: boolean;
   projectGroupingLabel: string;
   adminOnlyPages: string[];
-  automaticLock: any | null;
+  automaticLock: Record<string, unknown> | null;
   onlyAdminsCreateTag: boolean;
   onlyAdminsCreateTask: boolean;
   timeTrackingMode: string;
@@ -306,7 +306,7 @@ export interface UserSettings {
   alerts: boolean;
   reminders: boolean;
   timeTrackingManual: boolean;
-  summaryReportSettings: any;
+  summaryReportSettings: Record<string, unknown>;
   isCompactViewOn: boolean;
   dashboardSelection: string;
   dashboardViewType: string;
@@ -357,4 +357,371 @@ export interface ReportTotals {
   totalTime: number;
   totalBillableTime: number;
   entriesCount: number;
+}
+
+// ============================================================================
+// Detailed Report
+// ============================================================================
+
+export interface DetailedReportRequest {
+  dateRangeStart: string; // ISO 8601
+  dateRangeEnd: string; // ISO 8601
+  detailedFilter?: {
+    page?: number;
+    pageSize?: number;
+    sortColumn?: string;
+    sortOrder?: "ASCENDING" | "DESCENDING";
+  };
+  users?: {
+    ids: string[];
+    contains: "CONTAINS" | "DOES_NOT_CONTAIN";
+  };
+  projects?: {
+    ids: string[];
+    contains: "CONTAINS" | "DOES_NOT_CONTAIN";
+  };
+}
+
+export interface DetailedReportResponse {
+  timeentries: ReportTimeEntry[];
+  totals: ReportTotals[];
+}
+
+export interface ReportTimeEntry {
+  _id: string;
+  description: string;
+  userId: string;
+  timeInterval: TimeInterval;
+  projectId: string | null;
+  taskId: string | null;
+  billable: boolean;
+}
+
+// ============================================================================
+// Weekly Report
+// ============================================================================
+
+export interface WeeklyReportRequest {
+  dateRangeStart: string; // ISO 8601
+  dateRangeEnd: string; // ISO 8601
+  weeklyFilter?: {
+    group: string;
+    subgroup: string;
+  };
+  users?: {
+    ids: string[];
+    contains: "CONTAINS" | "DOES_NOT_CONTAIN";
+  };
+  projects?: {
+    ids: string[];
+    contains: "CONTAINS" | "DOES_NOT_CONTAIN";
+  };
+}
+
+export interface WeeklyReportResponse {
+  groupOne: ReportGroup[];
+  totals: ReportTotals[];
+}
+
+// ============================================================================
+// User Group
+// ============================================================================
+
+export interface UserGroup {
+  id: string;
+  name: string;
+  workspaceId: string;
+  userIds: string[];
+}
+
+export interface CreateUserGroupRequest {
+  name: string;
+}
+
+export interface UpdateUserGroupRequest {
+  name?: string;
+}
+
+// ============================================================================
+// Shared Report
+// ============================================================================
+
+export interface SharedReport {
+  id: string;
+  name: string;
+  workspaceId: string;
+  reportType: string;
+  filter: Record<string, unknown>;
+  userId: string;
+  isPublic: boolean;
+}
+
+export interface CreateSharedReportRequest {
+  name: string;
+  reportType: string;
+  filter: Record<string, unknown>;
+  isPublic?: boolean;
+}
+
+export interface UpdateSharedReportRequest {
+  name?: string;
+  filter?: Record<string, unknown>;
+  isPublic?: boolean;
+}
+
+// ============================================================================
+// Invoice
+// ============================================================================
+
+export interface Invoice {
+  id: string;
+  workspaceId: string;
+  invoiceNumber: string;
+  clientId: string;
+  invoiceDate: string;
+  dueDate: string;
+  status: string;
+  currency: string;
+  totalAmount: number;
+  note: string;
+}
+
+export interface CreateInvoiceRequest {
+  clientId: string;
+  invoiceNumber?: string;
+  invoiceDate?: string;
+  dueDate?: string;
+  currency?: string;
+  note?: string;
+  items?: InvoiceItem[];
+}
+
+export interface UpdateInvoiceRequest {
+  clientId?: string;
+  invoiceNumber?: string;
+  invoiceDate?: string;
+  dueDate?: string;
+  currency?: string;
+  note?: string;
+  status?: string;
+  items?: InvoiceItem[];
+}
+
+export interface InvoiceItem {
+  description: string;
+  quantity: number;
+  unitPrice: number;
+  projectId?: string;
+}
+
+// ============================================================================
+// Expense
+// ============================================================================
+
+export interface Expense {
+  id: string;
+  workspaceId: string;
+  userId: string;
+  date: string;
+  projectId: string | null;
+  categoryId: string | null;
+  amount: number;
+  notes: string;
+  billable: boolean;
+  fileUrl: string | null;
+}
+
+export interface ExpenseCategory {
+  id: string;
+  name: string;
+  workspaceId: string;
+  hasUnitPrice: boolean;
+  unitPrice: number;
+  unit: string;
+  archived: boolean;
+  priceInCents: number;
+}
+
+export interface CreateExpenseRequest {
+  date: string;
+  projectId?: string;
+  categoryId?: string;
+  amount: number;
+  notes?: string;
+  billable?: boolean;
+}
+
+export interface UpdateExpenseRequest {
+  date?: string;
+  projectId?: string;
+  categoryId?: string;
+  amount?: number;
+  notes?: string;
+  billable?: boolean;
+}
+
+// ============================================================================
+// Time Off
+// ============================================================================
+
+export interface TimeOffRequest {
+  id: string;
+  userId: string;
+  workspaceId: string;
+  policyId: string;
+  status: string;
+  startDate: string;
+  endDate: string;
+  note: string;
+  balanceDiff: number;
+}
+
+export interface TimeOffPolicy {
+  id: string;
+  name: string;
+  workspaceId: string;
+  archived: boolean;
+  timeUnit: string;
+  negativeBallance: boolean;
+}
+
+export interface CreateTimeOffRequestBody {
+  policyId: string;
+  startDate: string;
+  endDate: string;
+  note?: string;
+}
+
+export interface UpdateTimeOffRequestBody {
+  startDate?: string;
+  endDate?: string;
+  note?: string;
+  status?: string;
+}
+
+// ============================================================================
+// Approval
+// ============================================================================
+
+export interface ApprovalRequest {
+  id: string;
+  workspaceId: string;
+  userId: string;
+  status: string;
+  dateRange: {
+    start: string;
+    end: string;
+  };
+}
+
+export interface CreateApprovalRequestBody {
+  dateRangeStart: string;
+  dateRangeEnd: string;
+}
+
+export interface UpdateApprovalRequestBody {
+  status: string;
+}
+
+// ============================================================================
+// Scheduling (Assignments)
+// ============================================================================
+
+export interface Assignment {
+  id: string;
+  workspaceId: string;
+  userId: string;
+  projectId: string | null;
+  taskId: string | null;
+  startDate: string;
+  endDate: string;
+  hoursPerDay: number;
+  note: string;
+}
+
+export interface CreateAssignmentRequest {
+  userId: string;
+  projectId?: string;
+  taskId?: string;
+  startDate: string;
+  endDate: string;
+  hoursPerDay?: number;
+  note?: string;
+}
+
+export interface UpdateAssignmentRequest {
+  projectId?: string;
+  taskId?: string;
+  startDate?: string;
+  endDate?: string;
+  hoursPerDay?: number;
+  note?: string;
+}
+
+// ============================================================================
+// Custom Field
+// ============================================================================
+
+export interface CustomField {
+  id: string;
+  workspaceId: string;
+  name: string;
+  description: string;
+  type: string;
+  status: string;
+  allowedValues: string[];
+  placeholder: string;
+  required: boolean;
+  onlyAdminCanEdit: boolean;
+  projectDefaultValues: Record<string, string>;
+}
+
+export interface CreateCustomFieldRequest {
+  name: string;
+  type: string;
+  description?: string;
+  allowedValues?: string[];
+  placeholder?: string;
+  required?: boolean;
+  onlyAdminCanEdit?: boolean;
+}
+
+export interface UpdateCustomFieldRequest {
+  name?: string;
+  description?: string;
+  allowedValues?: string[];
+  placeholder?: string;
+  required?: boolean;
+  onlyAdminCanEdit?: boolean;
+  status?: string;
+}
+
+// ============================================================================
+// Webhook
+// ============================================================================
+
+export interface Webhook {
+  id: string;
+  workspaceId: string;
+  name: string;
+  url: string;
+  triggerSource: string[];
+  enabled: boolean;
+  authToken: string | null;
+}
+
+export interface CreateWebhookRequest {
+  name: string;
+  url: string;
+  triggerSource: string[];
+  enabled?: boolean;
+  authToken?: string;
+}
+
+export interface UpdateWebhookRequest {
+  name?: string;
+  url?: string;
+  triggerSource?: string[];
+  enabled?: boolean;
+  authToken?: string;
 }

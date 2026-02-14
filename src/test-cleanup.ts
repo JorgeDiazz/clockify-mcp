@@ -55,7 +55,7 @@ async function cleanupTestData() {
         await tags.deleteTag(testData.workspaceId, testData.tagId);
         console.log(`   ✅ Tag deleted (${testData.tagId})\n`);
         deletedCount++;
-      } catch (error) {
+      } catch (_error) {
         console.log(`   ⚠️  Tag already deleted or not found\n`);
       }
     }
@@ -64,10 +64,14 @@ async function cleanupTestData() {
     if (testData.taskId && testData.projectId) {
       console.log("4️⃣  Deleting test task...");
       try {
-        await tasks.deleteTask(testData.workspaceId, testData.projectId, testData.taskId);
+        await tasks.deleteTask(
+          testData.workspaceId,
+          testData.projectId,
+          testData.taskId,
+        );
         console.log(`   ✅ Task deleted (${testData.taskId})\n`);
         deletedCount++;
-      } catch (error) {
+      } catch (_error) {
         console.log(`   ⚠️  Task already deleted or not found\n`);
       }
     }
@@ -79,7 +83,7 @@ async function cleanupTestData() {
         await projects.deleteProject(testData.workspaceId, testData.projectId);
         console.log(`   ✅ Project deleted (${testData.projectId})\n`);
         deletedCount++;
-      } catch (error) {
+      } catch (_error) {
         console.log(`   ⚠️  Project already deleted or not found\n`);
       }
     }
@@ -91,7 +95,7 @@ async function cleanupTestData() {
         await clients.deleteClient(testData.workspaceId, testData.clientId);
         console.log(`   ✅ Client deleted (${testData.clientId})\n`);
         deletedCount++;
-      } catch (error) {
+      } catch (_error) {
         console.log(`   ⚠️  Client already deleted or not found\n`);
       }
     }
@@ -101,10 +105,11 @@ async function cleanupTestData() {
     console.log(`🗑️  Removed test-data.json\n`);
 
     console.log(`✨ Cleanup complete! Deleted ${deletedCount} resource(s).\n`);
-
   } catch (error) {
     console.error("❌ Error during cleanup:", error);
-    console.log("\n💡 Tip: You may need to manually delete remaining resources from Clockify\n");
+    console.log(
+      "\n💡 Tip: You may need to manually delete remaining resources from Clockify\n",
+    );
     process.exit(1);
   }
 }

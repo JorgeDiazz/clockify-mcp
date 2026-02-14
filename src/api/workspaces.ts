@@ -34,7 +34,7 @@ export async function updateWorkspace(
       trackTimeDownToSecond?: boolean;
       isProjectPublicByDefault?: boolean;
     };
-  }
+  },
 ): Promise<Workspace> {
   return clockifyFetch<Workspace>(`/workspaces/${workspaceId}`, {
     method: "PUT",
